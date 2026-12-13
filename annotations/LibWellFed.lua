@@ -14,7 +14,8 @@
 ---@field GetStat fun(self: LibWellFed, spellID: number): string?
 ---@field GetLevel fun(self: LibWellFed, spellID: number, amount: number?): number?
 ---@field Helps fun(self: LibWellFed, spellID: number, class: string, specID: number?): boolean?
----@field Judge fun(self: LibWellFed, aura: AuraData, class: string, specID: number?, level: number?): string?
+---@field Judge fun(self: LibWellFed, aura: AuraData, class: string, specID: number?, level: number?, behind: number?): string?
+---@field GetAuraLevel fun(self: LibWellFed, aura: AuraData): number?
 ---@field GetSpecOfTree fun(self: LibWellFed, class: string, tree: number?): number?
 
 ---@class LibWellFedFood

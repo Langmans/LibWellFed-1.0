@@ -32,7 +32,8 @@ end
 - `specID` may be nil: then what any of the class may want counts. With it, a
   Feral druid's spell damage is *wrong* and a Balance druid's is fine.
 - Food is *weak* more than 25 levels below theirs: at 60 that is food of below
-  level 35.
+  level 35. Give `Judge` another number as its last argument to be stricter or
+  more lenient.
 - What the client doesn't say, or hides, gets the benefit of the doubt.
 
 ## Everything else
@@ -43,6 +44,7 @@ end
 | `GetBuffs()` | all of them, spell ID → kind; to read only |
 | `GetStat(spellID)` | the most important thing it gives, such as `"strength"` (`LibWellFed.stats`) |
 | `GetLevel(spellID, amount)` | the level the food asks for |
+| `GetAuraLevel(aura)` | the same, from the aura itself |
 | `Helps(spellID, class, specID)` | whether it does anything for them |
 | `GetSpecOfTree(class, tree)` | the `specID` of a talent tree |
 
@@ -64,7 +66,7 @@ In `.pkgmeta`:
 externals:
   Libs/LibWellFed-1.0:
     url: https://github.com/Langmans/LibWellFed-1.0.git
-    tag: 1
+    tag: 2
 ```
 
 and include `Libs\LibWellFed-1.0\lib.xml` after LibStub. The `.toc` also lets it

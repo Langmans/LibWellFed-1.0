@@ -5,13 +5,13 @@
 --   -- nil when it is fine, "wrong" when it does nothing for a warrior, "weak" when it is far below level 60
 
 -- MINOR goes up by one with every new feature, and a release's tag is the MINOR it ships (README).
-local MAJOR, MINOR = "LibWellFed-1.0", 1
+local MAJOR, MINOR = "LibWellFed-1.0", 2
 
 ---@type LibWellFed?
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then return end
 
--- How far below somebody's own level their food may be: at 60 it is food of 35 and up.
+-- How far below somebody's own level their food may be when the addon doesn't say: at 60 it is food of 35 and up.
 local BEHIND = 25
 -- The levels food comes in, and what a buff that comes in all of them gives at each.
 local LEVELS = { 1, 5, 15, 25, 35, 45 }
@@ -257,23 +257,31 @@ function lib:Helps(spellID, class, specID)
     return not (useless and (useless[class] or useless[specID or 0]))
 end
 
+---The level the food behind an aura asks for; nil as with GetLevel, or when the client hides the aura.
+---@param aura AuraData from C_UnitAuras
+---@return number?
+function lib:GetAuraLevel(aura)
+    if not Readable(aura.spellId) then return nil end
+    -- What is in it may be hidden as well, and a hidden value can't even be tested: GetLevel looks.
+    ---@type number?
+    local amount
+    if Readable(aura.points) then amount = aura.points[1] end
+    return self:GetLevel(aura.spellId, amount)
+end
+
 ---What is wrong with the flask or food somebody has; nil when it is fine, when that can't be told, or for any
 ---other buff.
 ---@param aura AuraData from C_UnitAuras
 ---@param class string
 ---@param specID number?
 ---@param level number? theirs
+---@param behind number? how far below that the food may be, instead of 25
 ---@return string? flaw a lib.flaws value
-function lib:Judge(aura, class, specID, level)
-    local id = aura.spellId
-    if not Readable(id) then return nil end
-    if self:Helps(id, class, specID) == false then return self.flaws.wrong end
-    -- What is in it may be hidden as well, and a hidden value can't even be tested: GetLevel looks.
-    ---@type number?
-    local amount
-    if Readable(aura.points) then amount = aura.points[1] end
-    local asks = self:GetLevel(id, amount)
-    if asks and level and asks < level - BEHIND then return self.flaws.weak end
+function lib:Judge(aura, class, specID, level, behind)
+    if not Readable(aura.spellId) then return nil end
+    if self:Helps(aura.spellId, class, specID) == false then return self.flaws.wrong end
+    local asks = self:GetAuraLevel(aura)
+    if asks and level and asks < level - (behind or BEHIND) then return self.flaws.weak end
     return nil
 end
 
