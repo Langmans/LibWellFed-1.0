@@ -1,0 +1,9 @@
+## Interface: 16001, 11509
+## Title: LibWellFed-1.0
+## Notes: Knows flasks and food by the buff they leave: what it gives, for what level, and whom it helps.
+## Author: Langmans
+## Version: @project-version@
+## X-License: MIT
+
+Libs\LibStub\LibStub.lua
+lib.xml
