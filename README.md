@@ -7,7 +7,13 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://github.com/Langmans/LibWellFed-1.0/blob/main/LICENSE)
 
 Knows the flasks and food of World of Warcraft by the **buff** they leave on
-somebody, for addons that check who came prepared:
+somebody, for addons that check who came prepared.
+
+> [!NOTE]
+> **Inspiration:** the flask and well-fed checks I remember from raid tools like CTRaid and oRA3.
+> Lightsworn needed one, so it became a library.
+
+It answers:
 
 - is this buff from a flask, or from food?
 - what does it give, and for what level was the food?
